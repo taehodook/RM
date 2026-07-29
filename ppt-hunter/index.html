@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPT 사냥꾼 — 클릭 몇 번에 컨설팅급 PPT 도식</title>
+<meta name="description" content="형태 고르고 항목만 채우면 끝. 컨설팅급 PPT 도식을 바로 만들어 PPT·SVG로 다운로드.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PPT 사냥꾼">
+<meta property="og:description" content="클릭 몇 번에 컨설팅급 PPT 도식 — 형태 고르고 항목만 채우면 끝">
+<meta property="og:url" content="https://taehodook.github.io/rm/ppt-hunter/">
+<meta property="og:image" content="https://taehodook.github.io/rm/ppt-hunter/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.34.1/tabler-icons.min.css">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="ph"><div class="brand"><span class="dot"><i class="ti ti-layout-grid"></i></span><div>PPT 사냥꾼<small>v15.3</small></div></div><div class="visits" id="visits" title="방문자"><span>오늘</span> <b id="vToday">·</b> <span>전체</span> <b id="vTotal">·</b></div></div>
+
+    <div class="sec"><h3><span class="st">1</span>대분류</h3><div class="gallery" id="gallery"></div></div>
+    <div class="sec"><h3><span class="st">2</span>형태 변주</h3><div class="variants" id="variants"></div></div>
+    <div class="sec" id="slideHeadSec"><h3>헤드메시지 템플릿 <span class="head-template-count">22개</span></h3>
+      <div class="head-template-grid" id="headTemplate"></div>
+      <div class="hint">본문 내용은 유지되고 템플릿에 따라 시작점과 폭이 함께 조정됩니다.</div>
+      <button id="headEditToggle" class="head-edit-toggle" type="button"><i class="ti ti-adjustments-horizontal"></i> 레이아웃 편집</button>
+      <div id="headEditTools" class="head-edit-tools" hidden>
+        <div class="head-edit-note">드래그로 이동·크기, <b>Shift/Ctrl+클릭</b>으로 여러 개 선택, 무대 빈 곳을 <b>드래그하면 사각 블록 선택</b>. Esc 해제 · Ctrl+A 전체.<br>슬라이더 min/max·step 은 JS의 LIMITS 상수를 따르며(여기 값은 초기 표시용), 오른쪽 숫자칸은 그 범위를 넘는 값도 직접 입력할 수 있습니다.</div>
+        <div class="head-edit-range"><label>헤드 높이</label><input data-head-cfg="headH" type="range" min="42" max="140" step="1"><input class="head-num" data-head-out="headH" type="number"></div>
+        <div class="head-edit-range"><label>본문 위 간격</label><input data-head-cfg="headGap" type="range" min="0" max="48" step="1"><input class="head-num" data-head-out="headGap" type="number"></div>
+        <div class="head-edit-range"><label>본문 왼쪽</label><input data-head-cfg="bodyL" type="range" min="-36" max="180" step="1"><input class="head-num" data-head-out="bodyL" type="number"></div>
+        <div class="head-edit-range"><label>본문 오른쪽</label><input data-head-cfg="bodyR" type="range" min="-36" max="180" step="1"><input class="head-num" data-head-out="bodyR" type="number"></div>
+        <div class="head-edit-divider">요소 선택</div>
+        <div class="head-el-chips" id="headElChips"></div>
+        <div id="headAlignWrap" class="head-align-wrap" hidden>
+          <div class="head-align-head"><span data-head-selcount>0개 선택</span><em>여러 개 선택 시 슬라이더=상대 이동, 숫자칸=절대값</em></div>
+          <div class="head-align-bar">
+            <button data-head-align="left" type="button">좌 정렬</button>
+            <button data-head-align="centerX" type="button">가로 중앙</button>
+            <button data-head-align="right" type="button">우 정렬</button>
+            <button data-head-align="top" type="button">상 정렬</button>
+            <button data-head-align="centerY" type="button">세로 중앙</button>
+            <button data-head-align="bottom" type="button">하 정렬</button>
+            <button data-head-align="distH" type="button">가로 균등</button>
+            <button data-head-align="distV" type="button">세로 균등</button>
+            <button data-head-align="bodyL" type="button">본문 좌끝</button>
+            <button data-head-align="bodyR" type="button">본문 우끝</button>
+          </div>
+        </div>
+        <div class="head-edit-range"><label>X</label><input data-head-el="x" type="range" min="-120" max="920" step="0.5" disabled><input class="head-num" data-head-elout="x" type="number" disabled></div>
+        <div class="head-edit-range"><label>Y</label><input data-head-el="y" type="range" min="-120" max="320" step="0.5" disabled><input class="head-num" data-head-elout="y" type="number" disabled></div>
+        <div class="head-edit-range"><label>W</label><input data-head-el="w" type="range" min="2" max="940" step="0.5" disabled><input class="head-num" data-head-elout="w" type="number" disabled></div>
+        <div class="head-edit-range"><label>H</label><input data-head-el="h" type="range" min="2" max="400" step="0.5" disabled><input class="head-num" data-head-elout="h" type="number" disabled></div>
+        <div class="head-edit-range"><label>크기</label><input data-head-el="size" type="range" min="8" max="96" step="0.5" disabled><input class="head-num" data-head-elout="size" type="number" disabled></div>
+        <div class="head-edit-actions">
+          <button data-head-act="reset" type="button">이 템플릿 초기화</button>
+          <button data-head-act="load" type="button"><i class="ti ti-upload"></i> 불러오기</button>
+          <button data-head-act="save" class="primary" type="button"><i class="ti ti-download"></i> 17개 저장</button>
+        </div>
+        <input id="headLoadInput" type="file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="sec" id="formOpts" style="display:none"></div>
+    <div class="sec" id="donutGapSec" style="display:none"><h3>도넛 여백</h3>
+      <div class="ctrl"><label>범례 간격</label><input type="range" id="donutGap" min="0" max="48" step="2" value="16"><span class="v" id="donutGapV">16</span></div>
+    </div>
+    <div class="sec" id="lineSec" style="display:none"><h3>연결선 · 화살표</h3>
+      <div class="ctrl"><label>두께</label><input type="range" id="lineW" min="0.25" max="4.5" step="0.25" value="1"><span class="v" id="lineWV">1</span></div>
+      <div style="margin-bottom:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">스타일</label>
+        <div class="seg" id="lineStyle">
+          <button class="lst on" data-lst="solid">실선</button><button class="lst" data-lst="dash">파선</button><button class="lst" data-lst="dot">점선</button>
+        </div>
+      </div>
+      <div style="margin-bottom:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">화살촉</label>
+        <div class="seg" id="arrowHead">
+          <button class="ah on" data-ah="tri">정삼각</button><button class="ah" data-ah="block">블록</button><button class="ah" data-ah="open">선V</button>
+        </div>
+      </div>
+      <div><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">색</label>
+        <div class="seg" id="lineColor">
+          <button class="lc on" data-lc="ink">검정</button><button class="lc" data-lc="gray">회색</button><button class="lc" data-lc="soft">연포인트</button><button class="lc" data-lc="dark">진포인트</button>
+        </div>
+      </div>
+    </div>
+    <div class="sec" id="tlDotSec" style="display:none"><h3>타임라인 점 · 선</h3>
+      <div class="ctrl"><label>점 크기</label><input type="range" id="tlDotSize" min="7" max="20" value="11"><span class="v" id="tlDotSizeV">11</span></div>
+      <div class="ctrl"><label>선 길이</label><input type="range" id="tlLineLen" min="0.6" max="1" step="0.05" value="1"><span class="v" id="tlLineLenV">100</span></div>
+      <div style="margin-bottom:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">점 모양</label>
+        <div class="seg" id="tlDotShape">
+          <button class="tds on" data-tds="circle">동그라미</button><button class="tds" data-tds="round">둥근네모</button><button class="tds" data-tds="square">네모</button>
+        </div>
+      </div>
+      <div><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">점 채움</label>
+        <div class="seg" id="tlDotFill">
+          <button class="tdf on" data-tdf="solid">채움</button><button class="tdf" data-tdf="ring">테두리</button>
+        </div>
+      </div>
+    </div>
+    <div class="sec" id="chevSec" style="display:none"><h3>셰브론</h3>
+      <div class="ctrl"><label>뾰족함</label><input type="range" id="chevSharp" min="0.4" max="1.8" step="0.1" value="1"><span class="v" id="chevSharpV">100</span></div>
+      <div class="ctrl"><label>사이 여백</label><input type="range" id="chevGap" min="0.5" max="2" step="0.1" value="1"><span class="v" id="chevGapV">100</span></div>
+      <div class="ctrl" id="chevConnCtrl" style="display:none"><label>연결선 길이</label><input type="range" id="chevConn" min="0.05" max="0.6" step="0.02" value="0.15"><span class="v" id="chevConnV">15</span></div>
+    </div>
+    <div class="sec"><h3><span class="st">3</span>항목 수</h3>
+      <div class="ctrl"><label>개수</label><input type="range" id="count" min="1" max="8" value="4"><span class="v" id="countV">4</span></div>
+      <div id="foldChoice" class="seg" style="display:none"><button class="fc on" data-fold="1">한 줄</button><button class="fc" data-fold="2">2줄</button></div>
+      <div class="hint" id="foldHint"></div>
+    </div>
+
+    <div class="sec" id="contentSec"><h3>항목 구성</h3>
+      <div class="seg" id="cellType" style="margin-bottom:8px">
+        <button class="ct on" data-ct="text"><i class="ti ti-align-left"></i>글자</button>
+        <button class="ct" data-ct="icon"><i class="ti ti-mood-smile"></i>아이콘</button>
+        <button class="ct" data-ct="photo"><i class="ti ti-photo"></i>사진</button>
+      </div>
+      <div class="seg" id="textMode">
+        <button class="tm on" data-tm="both">키워드·설명</button>
+        <button class="tm" data-tm="kw">키워드만</button>
+        <button class="tm" data-tm="desc">설명만</button>
+      </div>
+      <div class="seg" id="bodyMode" style="margin-top:8px">
+        <button class="bm on" data-bm="text">설명문</button>
+        <button class="bm" data-bm="bullet">말머리</button>
+        <button class="bm" data-bm="chips">태그칩</button>
+      </div>
+      <div id="bulletSec" style="display:none">
+        <div class="ctrl" style="margin-top:8px"><label>말머리 수</label><input type="range" id="bulletAmt" min="2" max="6" value="2" step="1"><span class="v" id="bulletAmtV">2</span></div>
+        <div class="ctrl"><label>말머리 설명 양</label><input type="range" id="bulletDetailAmt" min="1" max="3" value="1" step="1"><span class="v" id="bulletDetailAmtV">1</span></div>
+        <label class="subtle-label">가로 분할</label>
+        <div class="seg" id="bulletLayout">
+          <button class="bl on" data-bl="auto">자동</button>
+          <button class="bl" data-bl="vertical">1열</button>
+          <button class="bl" data-bl="twoCol">2열</button>
+          <button class="bl" data-bl="threeCol">3열</button>
+        </div>
+        <div class="hint">말머리 수·문구 길이·열 수를 각각 따로 조절합니다.</div>
+      </div>
+      <div id="tagSec" style="display:none">
+        <label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-top:9px;margin-bottom:4px">태그칩 폭</label>
+        <div class="seg" id="tagUniform">
+          <button class="tu on" data-tu="auto">글자 폭</button>
+          <button class="tu" data-tu="uniform">균일 폭</button>
+        </div>
+        <div class="ctrl" style="margin-top:6px"><label>둥글기</label><input type="range" id="tagRound" min="0" max="1" value="1" step="0.05"><span class="v" id="tagRoundV">100</span></div>
+      </div>
+    </div>
+
+    <div class="sec" id="dividerPanelSec"><h3>구분자</h3>
+      <div id="dividerSec">
+        <label class="subtle-label">키워드·설명 사이</label>
+        <div class="seg" id="divider">
+          <button class="dv on" data-dv="off">없음</button>
+          <button class="dv" data-dv="solid">실선</button>
+          <button class="dv" data-dv="dash">파선</button>
+          <button class="dv" data-dv="dot">점선</button>
+        </div>
+      </div>
+      <label class="subtle-label">키워드 강조선</label>
+      <div class="seg" id="kwTop">
+        <button class="kt on" data-kt="off">없음</button>
+        <button class="kt" data-kt="on">키워드 위</button>
+      </div>
+      <label class="subtle-label strong">카드 사이 선</label>
+      <div id="gapLine">
+        <div class="seg">
+          <button class="gl on" data-gl="off">없음</button>
+          <button class="gl" data-gl="solid">선</button>
+          <button class="gl" data-gl="plus">계산식</button>
+        </div>
+        <div class="sub-options" id="gapLineStyleGroup" style="display:none">
+          <label class="subtle-label">선 모양</label>
+          <div class="seg">
+            <button class="gl" data-gl="solid">실선</button>
+            <button class="gl" data-gl="dash">파선</button>
+            <button class="gl" data-gl="dot">점선</button>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl" id="gapLineLenCtrl" style="display:none"><label>선 길이</label><input type="range" id="gapLineLen" min="0.3" max="1" step="0.05" value="1"><span class="v" id="gapLineLenV">100</span></div>
+    </div>
+
+    <div class="sec" id="iconShapeSec"><h3>아이콘 배경</h3>
+      <div class="seg" id="iconShape">
+        <button class="ish on" data-ish="square">각 카드별</button>
+        <button class="ish" data-ish="circle">전체 배경</button>
+        <button class="ish" data-ish="bare">배경 없음</button>
+      </div>
+    </div>
+
+    <div class="sec" id="amtSec"><h3>내용 양 (전역)</h3>
+      <div class="ctrl"><label>키워드</label><input type="range" id="kwAmt" min="1" max="3" value="1" step="1"><span class="v" id="kwAmtV">1</span></div>
+      <div class="ctrl" id="descAmtCtrl"><label id="descAmtLabel">설명</label><input type="range" id="descAmt" min="1" max="6" value="2" step="1"><span class="v" id="descAmtV">2</span></div>
+      <div class="hint" id="amtHint">모든 칸이 같은 양으로 통일됩니다. (줄 수 통일)</div>
+    </div>
+
+    <div class="sec" id="excelSec" style="display:none"><h3>엑셀 데이터</h3>
+      <textarea id="excelText" rows="4" placeholder="엑셀에서 범위 복사(Ctrl+C) →&#10;여기 붙여넣기(Ctrl+V)" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;resize:vertical"></textarea>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <button id="excelApply" type="button" style="flex:1;border:0;border-radius:8px;background:var(--ui);color:#fff;font-weight:700;padding:8px 0;cursor:pointer">반영</button>
+        <label style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink-soft);font-weight:600;font-size:12px;padding:8px 0;cursor:pointer">파일 업로드<input type="file" id="excelFile" accept=".csv,.tsv,.xlsx" hidden></label>
+      </div>
+      <div class="hint" id="excelHint">첫 열=항목명 · 숫자 열=값 (표는 첫 행=머리글)</div>
+    </div>
+
+    <div class="sec" id="axisSec" style="display:none"><h3>Y축</h3>
+      <div style="display:flex;gap:6px">
+        <div style="flex:1"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:4px">시작</label><input type="number" id="yMin" placeholder="자동" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:12px"></div>
+        <div style="flex:1"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:4px">끝</label><input type="number" id="yMax" placeholder="자동" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:12px"></div>
+        <div style="flex:1"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:4px">눈금</label><input type="number" id="yStep" placeholder="자동" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:12px"></div>
+      </div>
+      <div class="hint">빈칸=자동 스케일 · 파이 제외</div>
+    </div>
+
+    <div class="sec" id="insightSec" style="display:none"><h3>핵심 메시지</h3>
+      <div id="insightChips" style="display:flex;flex-direction:column;gap:6px"></div>
+      <div class="hint" id="insightHint">데이터에서 자동 추출한 헤드라인 후보</div>
+    </div>
+
+    <div class="sec" id="alignSec"><h3>텍스트 정렬</h3>
+      <div class="seg" id="textAlign">
+        <button class="ta on" data-ta="left"><i class="ti ti-align-left"></i></button>
+        <button class="ta" data-ta="center"><i class="ti ti-align-center"></i></button>
+        <button class="ta" data-ta="right"><i class="ti ti-align-right"></i></button>
+      </div>
+    </div>
+
+    <div class="sec" id="iconSec" style="display:none"><h3>아이콘 위치</h3>
+      <div class="iconpos" id="iconPos">
+        <button data-p="tl"><span class="d" style="top:5px;left:5px"></span></button>
+        <button data-p="tc"><span class="d" style="top:5px;left:50%;transform:translateX(-50%)"></span></button>
+        <button data-p="tr"><span class="d" style="top:5px;right:5px"></span></button>
+        <button data-p="ml"><span class="d" style="top:50%;left:5px;transform:translateY(-50%)"></span></button>
+        <button data-p="mc"><span class="d" style="top:50%;left:50%;transform:translate(-50%,-50%)"></span></button>
+        <button data-p="mr"><span class="d" style="top:50%;right:5px;transform:translateY(-50%)"></span></button>
+        <button data-p="bl"><span class="d" style="bottom:5px;left:5px"></span></button>
+        <button data-p="bc"><span class="d" style="bottom:5px;left:50%;transform:translateX(-50%)"></span></button>
+        <button data-p="br"><span class="d" style="bottom:5px;right:5px"></span></button>
+      </div>
+    </div>
+
+    <div class="sec" id="photoSec" style="display:none"><h3>사진 채움</h3>
+      <div class="seg" id="photoMode">
+        <button class="pm" data-pm="fillx"><i class="ti ti-arrows-horizontal"></i>좌우</button>
+        <button class="pm on" data-pm="filly"><i class="ti ti-arrows-vertical"></i>상하</button>
+        <button class="pm" data-pm="mid"><i class="ti ti-layout-align-middle"></i>가운데</button>
+        <button class="pm" data-pm="logo"><i class="ti ti-photo-square-rounded"></i>로고</button>
+      </div>
+      <div style="margin-top:9px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">사진 비율</label>
+        <div class="seg" id="photoRatio">
+          <button class="pr on" data-pr="auto">자동</button><button class="pr" data-pr="wide">가로</button><button class="pr" data-pr="square">정방</button><button class="pr" data-pr="tall">세로</button>
+        </div>
+      </div>
+      <div id="photoIconRow" style="margin-top:9px;display:none"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">아이콘 헤더</label>
+        <div class="seg" id="photoIcon">
+          <button class="pi on" data-pi="off">없음</button><button class="pi" data-pi="on">키워드 옆</button>
+        </div>
+      </div>
+      <div class="ctrl" style="margin-top:9px"><label>크기</label><input type="range" id="photoScale" min="0.5" max="1.6" value="1" step="0.05"><span class="v" id="photoScaleV">100</span></div>
+      <div class="ctrl"><label>여백</label><input type="range" id="photoGap" min="2" max="28" value="12" step="1"><span class="v" id="photoGapV">12</span></div>
+    </div>
+
+    <div class="sec" id="connSec" style="display:none"><h3>순서 연결자</h3>
+      <div class="seg" id="connType" style="margin-bottom:9px">
+        <button class="cn" data-cn="line">선</button>
+        <button class="cn on" data-cn="tri">삼각형 ▶</button>
+        <button class="cn" data-cn="block">블록</button>
+      </div>
+      <div class="ctrl"><label>크기</label><input type="range" id="connSize" min="0.5" max="1.6" value="1" step="0.05"><span class="v" id="connSizeV">1.0</span></div>
+      <div class="hint">기본 추천: 삼각형 (공간 절약). 크기 키우면 칸이 자동으로 줄어요.</div>
+      <div id="seqFold" class="seg" style="display:none;margin-top:9px"><button class="sf on" data-sf="v">세로 순서</button><button class="sf" data-sf="z">가로 2줄</button></div>
+    </div>
+
+    <div class="sec" id="fillSec"><h3><span class="st">4</span>본문 채우기</h3>
+      <div class="ctrl"><label>높이</label><input type="range" id="cardScale" min="0.15" max="1" value="1" step="0.02"><span class="v" id="cardScaleV">100</span></div>
+      <div class="ctrl"><label>너비</label><input type="range" id="cardWidth" min="0.5" max="1" value="1" step="0.02"><span class="v" id="cardWidthV">100</span></div>
+      <div class="seg" id="vAlign">
+        <button class="va on" data-va="top"><i class="ti ti-layout-align-top"></i>위</button>
+        <button class="va" data-va="center"><i class="ti ti-layout-align-middle"></i>가운데</button>
+        <button class="va" data-va="fill"><i class="ti ti-arrows-vertical"></i>꽉</button>
+      </div>
+    </div>
+
+    <div class="sec" id="cardShapeSec"><h3>칸 모양</h3>
+      <div class="ctrl" id="rowRound"><label>둥글기</label><input type="range" id="cardRound" min="0" max="2" value="1" step="0.1"><span class="v" id="cardRoundV">100</span></div>
+      <div class="ctrl" id="rowCircleRound"><label>동그라미 둥글기</label><input type="range" id="circleRound" min="0" max="1" value="1" step="0.05"><span class="v" id="circleRoundV">100</span></div>
+      <div class="ctrl" id="rowMediaRound"><label>아이콘·사진 둥글기</label><input type="range" id="mediaRound" min="0" max="2" value="1" step="0.1"><span class="v" id="mediaRoundV">100</span></div>
+      <div id="rowBg" style="margin-bottom:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">배경</label>
+        <div class="seg" id="cardBg">
+          <button class="cbg on" data-fill="tint">약채움</button><button class="cbg" data-fill="deep">강채움</button><button class="cbg" data-fill="gray">회색채움</button><button class="cbg" data-fill="white">테두리 O</button><button class="cbg" data-fill="bare">테두리 X</button>
+        </div>
+      </div>
+      <div id="rowShadow" style="margin-top:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">그림자</label>
+        <div class="seg" id="cardShadow">
+          <button class="csh on" data-csh="none">끔</button><button class="csh" data-csh="soft">기본</button><button class="csh" data-csh="accent">포인트색</button>
+        </div>
+      </div>
+      <div id="rowHeader" style="margin-top:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">소제목 헤더</label>
+        <div class="seg" id="cardHeader">
+          <button class="chd on" data-chd="none">없음</button><button class="chd" data-chd="full">풀컬러</button><button class="chd" data-chd="half">둥근라벨</button><button class="chd" data-chd="bar">상단바</button><button class="chd" data-chd="arch">아치</button>
+        </div>
+      </div>
+      <div id="rowHeadStyle" style="margin-top:8px;display:none"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">내부 구성</label>
+        <div class="seg" id="headStyle">
+          <button class="hs on" data-hs="off">기본</button><button class="hs" data-hs="iconLabel">아이콘+수치</button>
+        </div>
+      </div>
+      <div id="rowNum" style="margin-top:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">번호</label>
+        <div class="seg" id="cardNum">
+          <button class="cnum on" data-cnum="none">없음</button><button class="cnum" data-cnum="num">01.</button><button class="cnum" data-cnum="circle">원형</button><button class="cnum" data-cnum="square">네모</button>
+        </div>
+      </div>
+      <div id="rowNumPos" style="margin-top:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">번호 위치</label>
+        <div class="seg" id="numPos">
+          <button class="npos on" data-npos="inline">앞</button><button class="npos" data-npos="l">왼</button><button class="npos" data-npos="c">가운데</button><button class="npos" data-npos="r">오른</button>
+        </div>
+      </div>
+      <div id="rowEdge" style="margin-top:8px"><label style="font-size:11px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:5px">악센트 위치</label>
+        <div class="seg" id="cardEdge">
+          <button class="ce on" data-ce="t">상</button><button class="ce" data-ce="b">하</button><button class="ce" data-ce="l">좌</button><button class="ce" data-ce="r">우</button>
+        </div>
+      </div>
+      <div class="ctrl" id="rowEdgeThick" style="margin-top:8px"><label>악센트 두께</label><input type="range" id="edgeThick" min="2" max="12" value="4" step="1"><span class="v" id="edgeThickV">4</span></div>
+    </div>
+
+    <div class="sec" id="frameSec"><h3>전체 프레임</h3>
+      <div class="seg" id="frame">
+        <button class="fr on" data-fr="off">없음</button><button class="fr" data-fr="line">테두리</button><button class="fr" data-fr="tint">연틴트</button><button class="fr" data-fr="fill">포인트채움</button><button class="fr" data-fr="gray">연회색</button>
+      </div>
+      <div class="ctrl" id="rowFrameRound" style="margin-top:8px;display:none"><label>둥글기</label><input type="range" id="frameRound" min="0" max="2" value="1" step="0.05"><span class="v" id="frameRoundV">100</span></div>
+      <div class="ctrl" id="rowFrameEven" style="display:none"><label>여백 균등</label><div class="seg" id="frameEven"><button class="on" data-fe="off">개별</button><button data-fe="on">상하좌우 동일</button></div></div>
+      <div class="ctrl" id="rowFramePadEven" style="display:none"><label>여백</label><input type="range" id="framePadEven" min="0" max="60" value="20" step="1"><span class="v" id="framePadEvenV">20</span></div>
+      <div class="ctrl" id="rowFramePadT" style="display:none"><label>상단 여백</label><input type="range" id="framePadT" min="0" max="60" value="16" step="1"><span class="v" id="framePadTV">16</span></div>
+      <div class="ctrl" id="rowFramePadB" style="display:none"><label>하단 여백</label><input type="range" id="framePadB" min="0" max="60" value="16" step="1"><span class="v" id="framePadBV">16</span></div>
+      <div class="ctrl" id="rowFramePadX" style="display:none"><label>좌우 여백</label><input type="range" id="framePadX" min="0" max="60" value="20" step="1"><span class="v" id="framePadXV">20</span></div>
+      <div class="ctrl" id="rowFrameLineW" style="display:none"><label>선 굵기</label><input type="range" id="frameLineW" min="0.25" max="3" value="1" step="0.05"><span class="v" id="frameLineWV">1.00</span></div>
+      <div class="ctrl" id="rowFrameB" style="display:none"><label>하단 올리기</label><input type="range" id="frameB" min="0" max="300" value="0" step="1"><span class="v" id="frameBV">0</span></div>
+    </div>
+
+    <div class="sec" id="textTuneSec"><h3>폰트 크기 · 줄간격</h3>
+      <div class="ctrl"><label>폰트</label><input type="range" id="fscale" min="0.7" max="1.3" value="1" step="0.02"><span class="v" id="fscaleV">100</span></div>
+      <div class="ctrl"><label>설명 줄간격</label><input type="range" id="descLh" min="0.85" max="2" value="1.45" step="0.05"><span class="v" id="descLhV">1.45</span></div>
+      <div class="ctrl"><label>칸 간격</label><input type="range" id="kwGap" min="0" max="20" value="5" step="1"><span class="v" id="kwGapV">5</span></div>
+    </div>
+  </aside>
+
+  <aside class="deckRail" id="deckRail" aria-label="슬라이드 목록">
+    <div class="deckHead">
+      <div><strong>슬라이드</strong><span id="deckCount">1장</span></div>
+      <button id="deckAdd" type="button" title="새 슬라이드 추가"><i class="ti ti-plus"></i></button>
+    </div>
+    <div class="deckTopActions">
+      <button id="deckDuplicate" type="button"><i class="ti ti-copy"></i>현재 장 복제</button>
+    </div>
+    <div class="deckList" id="deckList"></div>
+    <div class="deckFoot">
+      <button id="deckExport" type="button"><i class="ti ti-file-type-ppt"></i>현재 장 PPT</button>
+      <small>모든 장은 자동 저장됩니다</small>
+    </div>
+  </aside>
+
+  <div class="mainCol">
+    <!-- 리본 툴바: 포인트색 · 폰트 · 비율 · 다운로드 -->
+    <div class="ribbon">
+      <div class="rswatches" id="swatches">
+        <button class="sw on" style="background:#00704A" data-c="#00704A" title="스타벅스 그린"></button>
+        <button class="sw" style="background:#4C7EF3" data-c="#4C7EF3" title="블루"></button>
+        <button class="sw" style="background:#E0322C" data-c="#E0322C" title="레드"></button>
+        <button class="sw" style="background:#F5871F" data-c="#F5871F" title="오렌지"></button>
+        <button class="sw" style="background:#3BA757" data-c="#3BA757" title="그린"></button>
+        <button class="sw" style="background:#1FA8B8" data-c="#1FA8B8" title="틸"></button>
+        <button class="sw" style="background:#8A3FD1" data-c="#8A3FD1" title="퍼플"></button>
+        <div class="swmore">
+          <button class="swmorebtn" id="swMoreBtn" type="button" title="색 더보기"><i class="ti ti-chevron-down"></i></button>
+          <div class="swpop" id="swPop" hidden>
+            <button class="sw" style="background:#4C7EF3" data-c="#4C7EF3" title="블루"></button>
+            <button class="sw" style="background:#EC5B70" data-c="#EC5B70" title="로즈"></button>
+            <button class="sw" style="background:#EF9A9A" data-c="#EF9A9A" title="살구"></button>
+            <button class="sw" style="background:#E0322C" data-c="#E0322C" title="레드"></button>
+            <button class="sw" style="background:#F0522A" data-c="#F0522A" title="주홍"></button>
+            <button class="sw" style="background:#F5871F" data-c="#F5871F" title="오렌지"></button>
+            <button class="sw" style="background:#F9A825" data-c="#F9A825" title="앰버"></button>
+            <button class="sw" style="background:#F6B424" data-c="#F6B424" title="골드"></button>
+            <button class="sw" style="background:#F5C838" data-c="#F5C838" title="옐로우 골드"></button>
+            <button class="sw" style="background:#E8C837" data-c="#E8C837" title="옐로우"></button>
+            <button class="sw" style="background:#A3C63C" data-c="#A3C63C" title="라임"></button>
+            <button class="sw" style="background:#3BA757" data-c="#3BA757" title="그린"></button>
+            <button class="sw" style="background:#00704A" data-c="#00704A" title="스타벅스 그린"></button>
+            <button class="sw" style="background:#1E8A4C" data-c="#1E8A4C" title="딥 그린"></button>
+            <button class="sw" style="background:#17A673" data-c="#17A673" title="에메랄드"></button>
+            <button class="sw" style="background:#1FA8B8" data-c="#1FA8B8" title="틸"></button>
+            <button class="sw" style="background:#3AA0E3" data-c="#3AA0E3" title="스카이"></button>
+            <button class="sw" style="background:#2F7DE1" data-c="#2F7DE1" title="블루2"></button>
+            <button class="sw" style="background:#3B5BD9" data-c="#3B5BD9" title="로열 블루"></button>
+            <button class="sw" style="background:#5C6BC0" data-c="#5C6BC0" title="슬레이트"></button>
+            <button class="sw" style="background:#33338F" data-c="#33338F" title="인디고"></button>
+            <button class="sw" style="background:#B39DDB" data-c="#B39DDB" title="라벤더"></button>
+            <button class="sw" style="background:#A66BD4" data-c="#A66BD4" title="연보라"></button>
+            <button class="sw" style="background:#8A3FD1" data-c="#8A3FD1" title="퍼플"></button>
+            <button class="sw" style="background:#7B2CBF" data-c="#7B2CBF" title="딥 퍼플"></button>
+            <button class="sw" style="background:#8A5A3C" data-c="#8A5A3C" title="브라운"></button>
+            <button class="sw" style="background:#7A7069" data-c="#7A7069" title="웜 그레이"></button>
+            <button class="sw" style="background:#55534F" data-c="#55534F" title="차콜"></button>
+            <button class="sw" style="background:#9E9E9E" data-c="#9E9E9E" title="그레이"></button>
+            <button class="sw" style="background:#C7B89A" data-c="#C7B89A" title="베이지"></button>
+          </div>
+        </div>
+      </div>
+      <div class="rdiv"></div>
+      <select id="font">
+        <option value='"Paperlogy",sans-serif' selected>페이퍼로지</option>
+        <option value='"Pretendard",sans-serif'>Pretendard</option>
+        <option value='"Gmarket Sans",sans-serif'>지마켓산스</option>
+        <option value='"Noto Sans KR",sans-serif'>노토산스</option>
+        <option value='"S-Core Dream",sans-serif'>에스코어드림</option>
+        <option value='"Freesentation",sans-serif'>프레젠테이션</option>
+        <option value='"AtoZ",sans-serif'>에이투지</option>
+      </select>
+      <div class="rdiv"></div>
+      <div class="rseg" id="ratio">
+        <button class="rt on" data-r="r169"><i class="ti ti-device-desktop"></i>16:9</button>
+        <button class="rt" data-r="r43"><i class="ti ti-device-desktop"></i>4:3</button>
+      </div>
+      <div class="rdiv"></div>
+      <div class="rseg" id="designPaste" style="gap:6px;display:none">
+        <input type="text" id="designCode" placeholder="디자인 코드 (SHD:…)"
+          style="width:170px;border:1.5px solid var(--line);border-radius:7px;padding:6px 9px;font-size:12px;font-family:var(--font)">
+        <button id="btnApplyDesign" type="button" title="디자인 기본파일 적용"
+          style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border:none;border-radius:7px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;cursor:pointer">
+          <i class="ti ti-palette"></i>적용</button>
+        <span id="designMsg" style="font-size:11px;color:var(--gray);white-space:nowrap"></span>
+      </div>
+      <div class="rright">
+        <button id="btnDownloadPptx" type="button" title="현재 도식을 PPT로 저장 (편집 가능)"
+          style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:none;border-radius:9px;background:var(--accent);color:#fff;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);">
+          <i class="ti ti-file-type-ppt"></i>PPT</button>
+        <button id="btnCopyImg" type="button" title="이미지로 복사 — PPT에 바로 붙여넣기"
+          style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink-soft);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;">
+          <i class="ti ti-copy"></i>복사</button>
+        <button id="btnFeedback" type="button" title="불편한 점·바라는 기능 보내기"
+          style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink-soft);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;">
+          <i class="ti ti-message-plus"></i>개선요청</button>
+      </div>
+    </div>
+
+    <!-- 개선요청 1단 게이트 (PPT 다운로드 클릭 시) — 당근ST 팝업 -->
+    <div id="fbGate" class="fbov" hidden>
+      <div class="fbgate">
+        <div class="fbgateCarrot">🥕</div>
+        <h3 class="fbgateTitle">PPT 받기 전에, 잠깐!</h3>
+        <p class="fbgateMsg">불편했던 점 하나만 남겨주시면 더 좋아져요.<br>안 남겨도 바로 받을 수 있어요 😊</p>
+        <div class="fbgateBtns">
+          <button id="fbGateNo" type="button" class="fbgbtn karrot">그냥 다운로드 받기</button>
+          <button id="fbGateYes" type="button" class="fbgbtn ghost">개선사항 남기고 받기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 개선요청 2단 상세 폼 -->
+    <div id="fbDetail" class="fbov" hidden>
+      <div class="fbmodal fbdetail">
+        <h3 style="margin:0 0 2px;font-size:16px">개선 요청</h3>
+        <p class="fbhint">어디를 어떻게 바꿨으면 하는지 최대한 상세히 적어주세요. 이메일 외에는 익명으로 전송됩니다.</p>
+        <label class="fblab">무엇에 대한 개선인가요? <span class="fbreq">*개선종류 필수</span></label>
+        <div class="fbsel3">
+          <div class="fbselcell"><span class="fbselcap">1. 대분류</span>
+            <select id="fbCat" class="fbsel"></select></div>
+          <div class="fbselcell"><span class="fbselcap">2. 형태</span>
+            <select id="fbVariant" class="fbsel"></select></div>
+          <div class="fbselcell req"><span class="fbselcap">3. 개선종류 <span class="fbreq">*필수</span></span>
+            <select id="fbKind" class="fbsel">
+              <option value="">— 선택 —</option>
+              <option value="버그·깨짐">버그·깨짐 (글자·선 삐져나옴 / 칸 겹침)</option>
+              <option value="디자인·미관">디자인·미관 (색·폰트·간격이 안 예쁨)</option>
+              <option value="원하는 형태 없음">원하는 형태가 없음 / 골격 배치</option>
+              <option value="편집·조작 불편">편집·조작 불편 (드래그·크기·수정)</option>
+              <option value="텍스트·줄바꿈·폰트">텍스트·자동 줄바꿈·폰트 크기</option>
+              <option value="PPT 다운로드 품질">PPT 다운로드 품질 (내려받은 파일 깨짐)</option>
+              <option value="새 기능 제안">새 기능 제안</option>
+              <option value="기타">기타</option>
+            </select></div>
+        </div>
+        <label class="fblab">상세 설명 <span class="fbreq">*필수</span></label>
+        <textarea id="fbText" rows="4" placeholder="예: '비교' 대분류의 2×2에서 오른쪽 아래 칸 글자가 박스 밖으로 나갑니다. 항목 4개 + 아이콘 모드일 때 재현돼요. 색은 초록으로 바꿨습니다."></textarea>
+        <label class="fblab">사진 붙여넣기 <span class="fbsub">(캡처 후 Ctrl+V · 최대 3장)</span></label>
+        <div class="fbpaste" id="fbPaste" tabindex="0">
+          <span class="fbpasteHint" id="fbPasteHint">여기를 클릭하고 <b>Ctrl+V</b>로 캡처 이미지를 붙여넣으세요</span>
+          <div class="fbthumbs" id="fbThumbs"></div>
+        </div>
+        <label class="fblab">이메일 <span class="fbsub">(선택 · 답변 받을 주소)</span></label>
+        <input id="fbEmail" type="email" class="fbinput" placeholder="you@example.com" autocomplete="email">
+        <div class="fbrow">
+          <span id="fbMsg"></span>
+          <div style="display:flex;gap:8px">
+            <button id="fbCancel" type="button" class="fbbtn ghost">취소</button>
+            <button id="fbSend" type="button" class="fbbtn primary">보내고 다운로드</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="stageWrap">
+      <div class="stage r169" id="stage">
+        <div class="pad">
+          <div class="head" data-template="a1-rail"></div>
+          <div class="body" id="body"></div>
+        </div>
+        <div class="badge"><i class="ti ti-click"></i> 글자를 더블클릭하면 수정 · 클릭하면 크기·위치 조절</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script type="module" src="./src/main.js?v=deck-editor-20260724"></script>
+</body>
+</html>
